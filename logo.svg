@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 116" role="img" aria-labelledby="title desc">
+  <title id="title">LUBIK Factory Brand</title>
+  <desc id="desc">LUBIK droplet symbol and Factory Brand wordmark.</desc>
+  <path d="M49 4 C37 28 8 57 8 79 C8 101 26 113 49 113 C72 113 90 101 90 79 C90 57 61 28 49 4 Z" fill="#D9E65A"/>
+  <path d="M29 70 C29 87 38 96 53 99" fill="none" stroke="#191B1A" stroke-width="6" stroke-linecap="round"/>
+  <text x="112" y="77" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="900" letter-spacing="-5">LUBIK</text>
+  <text x="116" y="105" fill="#D9E65A" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="bold" letter-spacing="-.5">Factory Brand</text>
+</svg>
