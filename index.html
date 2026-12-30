@@ -216,7 +216,7 @@ section{padding:104px 0;border-bottom:1px solid var(--line)}
 </section>
 </main>
 <footer class="wrap footer">
-<div class="footer-main"><div class="footer-brand"><b>LUBIK<span style="color:var(--lime)">.</span></b><small>FACTORY BRAND</small></div><div class="footer-line">FROM FACTORY TO MARKET. · NORTH TO SOUTH.</div></div>
+<div class="footer-main"><div class="footer-brand"><b>LUBIK<span style="color:var(--lime)">.</span></b><small>FACTORY BRAND</small></div><div class="footer-line" data-i="footerStrap">SOUTHERN EUROPEAN MANUFACTURING · EUROPEAN DISTRIBUTION</div></div>
 <div class="credits"><span data-i="photoDisclaimer">Stock photography is used to illustrate applications and general production / logistics contexts. It does not depict LUBIK products or LEP International facilities.</span><br>
 <span>Photography: <a href="https://www.pexels.com/photo/bike-mechanic-fixing-a-chain-13122870/" target="_blank" rel="noopener">Thomas K / Pexels</a> · <a href="https://www.pexels.com/photo/brutal-man-repairing-motorbike-in-workshop-3822784/" target="_blank" rel="noopener">Andrea Piacquadio / Pexels</a> · <a href="https://www.pexels.com/photo/automotive-detailing-car-polishing-in-workshop-35149470/" target="_blank" rel="noopener">Melih Can / Pexels</a> · <a href="https://www.pexels.com/photo/plastic-bottle-on-production-line-at-factory-18631423/" target="_blank" rel="noopener">Vladimir Srajber / Pexels</a> · <a href="https://www.pexels.com/photo/interior-of-warehouse-10697106/" target="_blank" rel="noopener">On Shot / Pexels</a>.</span><br>© <span id="year"></span> LUBIK Factory Brand · <span data-i="footerLine">A brand developed with LEP International.</span></div>
 </footer>
@@ -462,9 +462,23 @@ contactPanelText:"De commerciële contactgegevens worden vóór de publieke lanc
 photoDisclaimer:"Stockfoto’s illustreren toepassingen en algemene productie- en logistieke omgevingen. Ze tonen geen LUBIK-producten of faciliteiten van LEP International.",
 footerLine:"Geproduceerd in Zuid-Europa. Gedistribueerd door heel Europa."
 };
+
+const extraSiteCopy = {
+ en:{bikeTitle:"Bike care",footerStrap:"SOUTHERN EUROPEAN MANUFACTURING · EUROPEAN DISTRIBUTION",pageTitle:"LUBIK Factory Brand — Made in Southern Europe, Distributed Across Europe",metaDescription:"Finished bicycle-maintenance products manufactured in Southern Europe and distributed across Europe. Product supply and private-label solutions for B2B partners."},
+ es:{bikeTitle:"Cuidado de bicicletas",footerStrap:"FABRICACIÓN EN EL SUR DE EUROPA · DISTRIBUCIÓN EUROPEA",pageTitle:"LUBIK Factory Brand — Fabricado en el sur de Europa, distribuido por Europa",metaDescription:"Productos terminados para el mantenimiento de bicicletas, fabricados en el sur de Europa y distribuidos por toda Europa. Suministro B2B y marca blanca."},
+ ca:{bikeTitle:"Manteniment de bicicletes",footerStrap:"FABRICACIÓ AL SUD D'EUROPA · DISTRIBUCIÓ EUROPEA",pageTitle:"LUBIK Factory Brand — Fabricat al sud d'Europa, distribuït per Europa",metaDescription:"Productes acabats per al manteniment de bicicletes, fabricats al sud d'Europa i distribuïts per tot Europa. Subministrament B2B i marca blanca."},
+ de:{bikeTitle:"Fahrradpflege",footerStrap:"FERTIGUNG IN SÜDEUROPA · VERTRIEB IN EUROPA",pageTitle:"LUBIK Factory Brand — Hergestellt in Südeuropa, vertrieben in Europa",metaDescription:"Fertige Fahrrad-Wartungsprodukte aus Südeuropa für den Vertrieb in ganz Europa. Produktversorgung und Private-Label-Lösungen für B2B-Partner."},
+ fr:{bikeTitle:"Entretien vélo",footerStrap:"FABRICATION AU SUD DE L’EUROPE · DISTRIBUTION EUROPÉENNE",pageTitle:"LUBIK Factory Brand — Fabriqué au sud de l’Europe, distribué en Europe",metaDescription:"Produits finis pour l’entretien du vélo, fabriqués dans le sud de l’Europe et distribués dans toute l’Europe. Fourniture B2B et solutions en marque blanche."},
+ nl:{bikeTitle:"Fiets-onderhoud",footerStrap:"PRODUCTIE IN ZUID-EUROPA · DISTRIBUTIE IN EUROPA",pageTitle:"LUBIK Factory Brand — Geproduceerd in Zuid-Europa, gedistribueerd in Europa",metaDescription:"Afgewerkte fiets-onderhoudsproducten uit Zuid-Europa voor distributie in heel Europa. Productlevering en private-labeloplossingen voor B2B-partners."}
+};
+for (const lang of Object.keys(extraSiteCopy)) Object.assign(copy[lang],extraSiteCopy[lang]);
+
 function setLang(lang){
  const t=copy[lang]||copy.en;
  document.documentElement.lang=lang;
+ document.title=t.pageTitle||"LUBIK Factory Brand — From Factory to Market";
+ const meta=document.querySelector('meta[name="description"]');
+ if(meta&&t.metaDescription)meta.setAttribute("content",t.metaDescription);
  document.querySelectorAll("[data-i]").forEach(el=>{const key=el.dataset.i;if(t[key]!==undefined)el.innerHTML=t[key]});
  document.querySelectorAll("[data-lang]").forEach(el=>el.classList.toggle("active",el.dataset.lang===lang));
  try{localStorage.setItem("lubik-language",lang)}catch(e){}
