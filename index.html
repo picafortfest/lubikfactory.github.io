@@ -637,7 +637,7 @@ if(enquiryForm){
    "",
    "Project details:",
    data.get("message")
-  ].join("\\n");
+  ].join("\n");
   const subject="LUBIK commercial enquiry — "+enquiryLabel;
   window.location.href="mailto:info@lubikfactory.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
  });
